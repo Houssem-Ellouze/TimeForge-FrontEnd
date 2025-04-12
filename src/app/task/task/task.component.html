@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <div class="container">
     <h2>List of Tasks</h2>
   
@@ -5,6 +6,41 @@
       ➕ Add Task
     </button>
   
+=======
+<nav class="navbar">
+  <div class="nav-logo">
+    <a routerLink="/" class="logo">Time Forge App</a>
+  </div>
+  <ul class="nav-links">
+    <li><a routerLink="/dashboard" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="/projects" routerLinkActive="active">Tasks</a></li>
+    <li><a routerLink="/calender" routerLinkActive="active">Calender</a></li>
+    <li><a routerLink="/Kanban" routerLinkActive="active">Kanban</a></li>
+    <li><a routerLink="/login" routerLinkActive="active">LogOut</a></li>
+  </ul>
+</nav>
+  <h2 class="text-center text-light mb-4">List of Tasks</h2>
+
+  <div class="export-buttons">
+    <button class="btn btn-success" (click)="exportToExcel()">📂 Export to Excel</button>
+    <input
+      type="text"
+      class="search-input"
+      [(ngModel)]="searchText"
+      placeholder="Search Project..."
+    />
+    <button class="btn btn-danger" (click)="exportToPDF()">📝 Export to PDF</button>
+  </div>
+
+  <div class="d-flex justify-content-center mb-4">
+
+    <button class="btn btn-primary" [routerLink]="['/tasks/add']">
+      ➕ Add Task
+    </button>
+  </div>
+  
+  <div class="table-responsive">
+>>>>>>> Stashed changes
     <table class="table">
       <thead>
         <tr>
@@ -22,18 +58,31 @@
         <tr *ngFor="let task of tasks">
           <td>{{ task.title }}</td>
           <td>{{ task.description }}</td>
-          <td>{{ task.createdDate | date:'yyyy-MM-dd' }}</td>
+          <td>{{ task.createdAt | date:'yyyy-MM-dd' }}</td>
           <td>{{ task.dueDate | date:'yyyy-MM-dd' }}</td>
           <td>{{ task.status }}</td>
           <td>{{ task.status }}</td>
           <td data-label="Actions">
             <div class="btn-container">
+<<<<<<< Updated upstream
               <button class="btn btn-warning btn-sm" [routerLink]="['/tasks/edit', task.id]">
                 🖊️ Edit
               </button>
               <button class="btn btn-danger" (click)="deleteTask(task.id)">
+=======
+              <button class="btn btn-info" (click)="onViewTask(task)">
+                <i class="fa fa-eye"></i> View
+              </button>
+              
+              <button class="btn btn-warning btn-sm" [routerLink]="['/tasks/edit', task._id]">
+                🖊️ Edit
+              </button>
+              <button class="btn btn-danger" (click)="deleteTask(task._id)">
+>>>>>>> Stashed changes
                 🗑️ Remove
               </button>
+        
+              
             </div>
           </td>
         </tr>

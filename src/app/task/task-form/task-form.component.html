@@ -1,7 +1,15 @@
 <div class="container">
+<<<<<<< Updated upstream
     <div class="card">
       <h2 class="text-center mb-4">{{ isEdit ? 'Update' : 'Create' }} a Task</h2>
   
+=======
+  <div class="card">
+    <h2 class="text-center mb-4">{{ isEdit ? 'Update' : 'Create' }} a Task</h2>
+
+    <form #projectForm="ngForm" (ngSubmit)="saveTask()" novalidate>
+      <!-- Champ titre -->
+>>>>>>> Stashed changes
       <div class="mb-3">
         <label for="title" class="form-label fw-bold">Task Title</label>
         <input
@@ -64,13 +72,13 @@
       </div>  
 
       <div class="mb-3">
-        <label for="createdDate" class="form-label fw-bold">Created Date</label>
+        <label for="createdAt" class="form-label fw-bold">Created Date</label>
         <input
           type="date"
-          id="createdDate"
+          id="createdAt"
           class="form-control"
-          [(ngModel)]="task.createdDate"
-          name="createdDate"
+          [(ngModel)]="task.createdAt"
+          name="createdAt"
           required
         />
   
@@ -84,7 +92,7 @@
           class="form-control"
           [(ngModel)]="task.dueDate"
           name="dueDate"
-          [min]="task.createdDate"
+          [min]="task.createdAt"
           required
         />
      
