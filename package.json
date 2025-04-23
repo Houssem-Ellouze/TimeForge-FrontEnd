@@ -30,6 +30,8 @@
     "date-fns": "^4.1.0",
     "jspdf": "^3.0.0",
     "jspdf-autotable": "^5.0.2",
+    "lottie-web": "^5.12.2",
+    "ngx-lottie": "^13.0.1",
     "ngx-pagination": "^6.0.3",
     "ngx-toastr": "^17.0.0",
     "primeicons": "^7.0.0",
@@ -39,7 +41,9 @@
     "tslib": "^2.3.0",
     "xlsx": "^0.18.5",
     "xlsx-style": "^0.8.13",
-    "zone.js": "~0.15.0"
+    "zone.js": "~0.15.0",
+    "jwt-decode": "^4.0.0",
+    "ngx-cookie-service": "^16.0.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.2.0",

@@ -1,0 +1,43 @@
+<div class="project-list">
+    <h2>Liste des Projets</h2>
+  
+    <div *ngIf="isLoading" class="loading">
+      Chargement des projets...
+    </div>
+  
+    <div *ngIf="!isLoading && projects?.length === 0" class="empty">
+      Aucun projet trouvé
+    </div>
+  
+    <div class="project-card" *ngFor="let project of projects">
+      <h3>{{ project.title }}</h3>
+      <p class="description">{{ project.description }}</p>
+      
+      <div class="meta-info">
+        <span class="category">{{ project.category || 'Non catégorisé' }}</span>
+        <span class="project-id">ID: {{ project.project_id }}</span>
+      </div>
+  
+      <div class="dates">
+        <span>Début: {{ project.startDate | date:'dd/MM/yyyy' }}</span>
+        <span *ngIf="project.endDate">Fin: {{ project.endDate | date:'dd/MM/yyyy' }}</span>
+      </div>
+  
+      <div class="tasks-section" *ngIf="project.task && project.task.length > 0">
+        <h4>Tâches générées ({{ project.task.length }})</h4>
+        <div class="task" *ngFor="let task of project.task">
+          <div class="task-header">
+            <span class="task-name">{{ task.name }}</span>
+            <span class="task-priority" [ngClass]="task.priority?.toLowerCase()">
+              {{ task.priority || 'NON DEFINIE' }}
+            </span>
+          </div>
+          <p class="task-description">{{ task.description }}</p>
+          <div class="task-footer">
+            <span>Créé le: {{ task.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span *ngIf="task.dueDate">Échéance: {{ task.dueDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

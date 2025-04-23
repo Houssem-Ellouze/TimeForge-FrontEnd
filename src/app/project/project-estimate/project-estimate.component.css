@@ -1,0 +1,51 @@
+/* project-estimate.component.css */
+.project-estimate-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.project-estimate-title {
+  color: #0b1d3a; /* Bleu marine profond */
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.project-estimate-title .symbol-icon {
+  font-size: 2.5rem;
+}
+.estimation-results {
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.result-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.result-item h4 {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.result-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-top: 5px;
+}
+
+.timeline-visualization {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+}
+    

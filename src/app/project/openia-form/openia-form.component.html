@@ -1,0 +1,53 @@
+<div class="form-container">
+    <h2>Nouveau Projet</h2>
+    
+    <form (ngSubmit)="onSubmit()" #projectForm="ngForm">
+      <div class="form-group">
+        <label>Titre du projet:</label>
+        <input 
+          type="text" 
+          [(ngModel)]="newProject.title" 
+          name="title" 
+          required
+          minlength="3"
+          maxlength="50"
+          #title="ngModel"
+        >
+        <div *ngIf="title.invalid && (title.dirty || title.touched)" class="error">
+          <div *ngIf="title.errors?.['required']">Le titre est requis</div>
+          <div *ngIf="title.errors?.['minlength']">
+            Le titre doit avoir au moins 3 caractères
+          </div>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Description:</label>
+        <textarea 
+          [(ngModel)]="newProject.description" 
+          name="description" 
+          required
+          minlength="10"
+          #description="ngModel"
+        ></textarea>
+        <div *ngIf="description.invalid && (description.dirty || description.touched)" class="error">
+          <div *ngIf="description.errors?.['required']">La description est requise</div>
+          <div *ngIf="description.errors?.['minlength']">
+            La description doit avoir au moins 10 caractères
+          </div>
+        </div>
+      </div>
+  
+      <button 
+        type="submit" 
+        [disabled]="projectForm.invalid || isLoading"
+        class="submit-btn"
+      >
+        {{ isLoading ? 'Création en cours...' : 'Créer le projet' }}
+      </button>
+  
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+    </form>
+  </div>

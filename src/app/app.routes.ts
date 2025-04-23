@@ -33,7 +33,12 @@ import { ColumnFormComponent } from './column/column-form/column-form.component'
 import { ListBoardComponent } from './kanban/list-board/list-board.component';
 import { FormBoardComponent } from './kanban/form-board/form-board.component';
 import { BoardComponent } from './kanban/board/board.component';
-import { PredictWorkflowComponent } from './predict-workflow/predict-workflow.component';
+
+import {PredictWorkflowComponent} from './predict-workflow/predict-workflow.component';
+
+import { ProjectDetailsComponent } from './project/project-details/project-details.component';
+import { ProjectEstimateComponent } from './project/project-estimate/project-estimate.component';
+import { TaskDetailsComponent } from './task/task-details/task-details.component';
 
 
 export const routes: Routes = [
@@ -77,8 +82,13 @@ export const routes: Routes = [
         { path: 'rewards/calender', component: CalendarComponent},
         { path: 'projects', component: ProjectComponent },
         { path: 'projects/add', component: ProjectFormComponent },
+        { path: 'projects/add', component: ProjectFormComponent },
         { path: 'projects/edit/:id', component: ProjectFormComponent },
-        { path: 'projects/calender', component: CalendarComponent},
+        { path: 'projects/estimate', component: ProjectEstimateComponent },
+        { path: 'projects/estimate/:id', component: ProjectEstimateComponent },
+        { path: 'task-details', component: TaskDetailsComponent },
+        { path: 'projects/view/:id', component: ProjectDetailsComponent},
+
         { path: 'tasks', component: TaskComponent },
         { path: 'tasks/add', component: TaskFormComponent },
         { path: 'tasks/edit/:id', component: TaskFormComponent },

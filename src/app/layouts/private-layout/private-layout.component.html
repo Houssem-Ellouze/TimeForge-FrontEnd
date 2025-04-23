@@ -12,60 +12,38 @@
         <i class="fas fa-tachometer-alt me-2"></i> Dashboard
       </a>
 
-      <!-- Projects -->
-       
-      <div class="dropdown">
+
         
         <a routerLink="/calender" routerLinkActive="active" class="list-group-item list-group-item-action bg-dark text-white">
           <i class="fas fa-cogs me-2"></i> Principal Calender
         </a>
+ <!-- Projects -->
+<div class="dropdown">
+  <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" 
+     href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fas fa-project-diagram me-2"></i> Projects
+  </a>
+  <ul class="dropdown-menu bg-dark" aria-labelledby="projectsDropdown">
+    <li><a routerLink="/projects" routerLinkActive="active" class="dropdown-item text-white">📁 All Projects</a></li>
+    <li><a routerLink="/projects/add" routerLinkActive="active" class="dropdown-item text-white">➕ Add Project</a></li>
+    <li>  <a routerLink="projects/estimate" routerLinkActive="active" class="dropdown-item text-white">🧠 Estimation</a></li>
+    <li><a routerLink="/calender" routerLinkActive="active" class="dropdown-item text-white">📆 Calendar</a></li>
+    <li><a routerLink="/dashboard" routerLinkActive="active" class="dropdown-item text-white">📊 Dashboard</a></li>
+  </ul>
+</div>
 
-        <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <i class="fas fa-project-diagram me-2"></i> Projects
-        </a>
-        <ul class="dropdown-menu bg-dark" aria-labelledby="projectsDropdown">
-          <li><a routerLink="/projects" routerLinkActive="active" class="dropdown-item text-white">All Projects</a></li>
-          <li><a routerLink="/projects/add" routerLinkActive="active" class="dropdown-item text-white">Add Project</a></li>
-          <li><a routerLink="/projects/calender" routerLinkActive="active" class="dropdown-item text-white">Calender</a></li>
-          <li><a routerLink="/projects/dashboard" routerLinkActive="active" class="dropdown-item text-white">Dashboard</a></li>
-        </ul>
-      </div>
-      <!-- Tasks -->
-      <div class="dropdown">
+<!-- Project Features -->
+<div class="dropdown">
+  <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" 
+     href="#" id="featuresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fas fa-tools me-2"></i> Project Tools
+  </a>
+  <ul class="dropdown-menu bg-dark" aria-labelledby="featuresDropdown">
+    <li><a routerLink="/boards" routerLinkActive="active" class="dropdown-item text-white">🧩 Kanban</a></li>
+    <li><a routerLink="/columns" routerLinkActive="active" class="dropdown-item text-white">🧱 Column</a></li>
+  </ul>
+</div>
 
-
-        <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" href="#" id="tasksDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <i class="fas fa-tasks me-2"></i> Tasks
-        </a>
-        <ul class="dropdown-menu bg-dark" aria-labelledby="tasksDropdown">
-          <li><a routerLink="/tasks" routerLinkActive="active" class="dropdown-item text-white">All Tasks</a></li>
-          <li><a routerLink="/tasks/add" routerLinkActive="active" class="dropdown-item text-white">Add Task</a></li>
-          <li><a routerLink="/tasks/calender" routerLinkActive="active" class="dropdown-item text-white">Calender</a></li>
-          <li><a routerLink="/tasks/dashboard" routerLinkActive="active" class="dropdown-item text-white">Dashboard</a></li>
-        </ul>
-      </div>
-      <!-- Column -->
-   <div class="dropdown">
-    <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" href="#" id="columnDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="fas fa-columns me-2"></i> Column
-    </a>
-    <ul class="dropdown-menu bg-dark" aria-labelledby="columnDropdown">
-      <li><a routerLink="/columns" routerLinkActive="active" class="dropdown-item text-white">All Columns</a></li>
-      <li><a routerLink="/columns/add" routerLinkActive="active" class="dropdown-item text-white">Add Column</a></li>
-    </ul>
-  </div>
-  
-   <!-- kanban -->
-   <div class="dropdown">
-    <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" href="#" id="kanbanDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="fas fa-columns me-2"></i> Kanban
-    </a>
-    <ul class="dropdown-menu bg-dark" aria-labelledby="kanbanDropdown">
-      <li><a routerLink="/boards" routerLinkActive="active" class="dropdown-item text-white">All Boards</a></li>
-      <li><a routerLink="/boards/add" routerLinkActive="active" class="dropdown-item text-white">Add Board</a></li>
-    </ul>
-  </div>
-  
       <!-- Workspaces -->
       <div class="dropdown">
         <a class="list-group-item list-group-item-action bg-dark text-white dropdown-toggle" href="#" id="workspacesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">

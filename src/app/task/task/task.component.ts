@@ -19,7 +19,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 export class TaskComponent implements OnInit {
 tasks: Task[] = [];
 searchText: string = '';
-  constructor(private taskService: TaskService, private dialog: MatDialog) {}
+  constructor(private taskService: TaskService, private dialog: MatDialog,private router: Router) {}
 
 
   showAnimation = true;  // To control if the animation is visible
@@ -37,26 +37,7 @@ searchText: string = '';
       this.tasks = data;
     });
   }
-  // Initialisation avec des valeurs undefined au lieu de ''
-// filters: {
-//   name?: string;
-//   priority?: string;
-//   assignedToId?: string;
-//   projectId?: string;
-// } = {};
-
-// // Applique les filtres automatiquement
-// applyFilters(): void {
-//   this.taskService.searchTasks(this.filters).subscribe(data => {
-//     this.tasks = data;
-//   });
-// }
-
-// clearFilter(filterName: keyof typeof this.filters): void {
-//   this.filters[filterName] = undefined;
-//   this.applyFilters();
-// }
-
+ 
   deleteTask(id: string | undefined): void {
     if (confirm('Are you sure you want to delete this task?')) {
       this.taskService.deleteTask(id).subscribe(() => {
@@ -65,10 +46,11 @@ searchText: string = '';
     }
   }
   onViewTask(task: Task): void {
-    this.dialog.open(TaskDetailsComponent, {
-      data: task,
-    });
+
+  this.router.navigate(['/task-details'], { state: { data: task } });
   }
+
+  
   exportToPDF(): void {
       if (!this.tasks || this.tasks.length === 0) {
         console.error("No projects available to export.");
