@@ -20,11 +20,13 @@ export class ProjectFormComponent implements OnInit {
     project_id: '',
     title: '',
     description: '',
-    category: 'DESIGN', // Valeur par défaut mise à jour
+    category: 'DESIGN',
     startDate: new Date(),
     endDate: undefined,
-    task: []
+    task: [],
+    useAI: false // ➔ Ajouté
   };
+  
   selectedTasks: Task[] = [];
   tasks: Task[] = [];
   isEdit: boolean = false;
@@ -50,6 +52,8 @@ export class ProjectFormComponent implements OnInit {
       });
     }
   }
+
+  
   saveProject() {
 
     if (this.isEdit) {

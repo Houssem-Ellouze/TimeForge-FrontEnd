@@ -3,21 +3,7 @@
     <h2 class="text-center mb-4">{{ isEdit ? 'Update' : 'Create' }} a Project</h2>
 
     <form #projectForm="ngForm" (ngSubmit)="saveProject()" novalidate>
-              <!-- Project Selection -->
-              <div class="mb-4">
-                <label for="task" class="form-label fw-semibold">📑 Tasks</label>
-                <select
-                  id="task"
-                  class="form-select shadow-sm"
-                  [(ngModel)]="project.task"
-                  name="task"
-                  required
-                >
-          <option *ngFor="let task of tasks" [ngValue]="task">
-            {{ task.name }}
-          </option>
-        </select>
-      </div>
+             
       <!-- Champ titre -->
       <div class="mb-3">
         <label for="title" class="form-label fw-bold">Project Title</label>
@@ -47,6 +33,7 @@
           minlength="10"
         ></textarea>
       </div>
+
 
       <!-- Champ catégorie -->
       <div class="mb-3">
@@ -91,7 +78,7 @@
         />
       </div>
 
-      <!-- Boutons d'action -->
+   
       <button type="submit" class="btn btn-success" [disabled]="projectForm.invalid">💾 Save </button>
       <button type="button" class="btn btn-secondary" (click)="router.navigate(['/projects'])">❌ Cancel</button>
     </form>

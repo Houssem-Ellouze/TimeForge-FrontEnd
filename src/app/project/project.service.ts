@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { HttpHeaders } from '@angular/common/http';
 import { Project } from '../models/project.model';
@@ -43,6 +43,17 @@ export class ProjectService {
   getTasksByProjectBoard(projectId: string): Observable<Task[]> {
     return this.http.get<Task[]>(`${this.apiUrl}/${projectId}/board/tasks`);
   }
+  createProjectWithEstimation(project: Project): Observable<Project> {
+    return this.http.post<Project>(`${this.apiUrl}/estimateDescription`, {
+      ...project,
+      isAIGenerated: true // Marquer les projets générés par IA
+    });
+  }
+  getAllAIGeneratedProjects(): Observable<Project[]> {
+    const params = new HttpParams().set('isAIGenerated', 'true');
+    return this.http.get<Project[]>(this.apiUrl, { params });
+  }
+
 
   estimateProject(project: Project): Observable<EstimationResult> {
     const request = {
@@ -61,5 +72,7 @@ export class ProjectService {
   getProjectsNotInBoard(): Observable<Project[]> {
     return this.http.get<Project[]>(`${this.apiUrl}/getProjectsNotInBoard`);
   }
-
+  estimateAndCreateProject(project: Project): Observable<Project> {
+    return this.http.post<Project>(`${this.apiUrl}/estimateDescription`, project);
+  }
 }

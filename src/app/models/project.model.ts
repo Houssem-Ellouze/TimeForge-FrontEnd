@@ -9,6 +9,7 @@ export interface Project {
   category?: 'SOFTWARE_DEVELOPMENT' | 'MARKETING' | 'EDUCATION'
   | 'RESEARCH' | 'FINANCE'| 'DESIGN' | 'HEALTHCARE'| 'CONSTRUCTION';
   task?: Task[];
+  useAI?: boolean;
 }
 
 

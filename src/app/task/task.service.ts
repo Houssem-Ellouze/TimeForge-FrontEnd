@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { HttpHeaders } from '@angular/common/http';
 import { Task } from '../models/task.model';
 import { TaskEstimation } from '../models/taskEstimation.model';
+import { TaskSuggestion } from '../models/suggestion.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -52,5 +53,8 @@ getAllTasks(): Observable<Task[]> {
 
   estimateExistingTask(id: string): Observable<TaskEstimation> {
     return this.http.get<TaskEstimation>(`${this.apiUrl}/${id}/estimate`);
+  }
+  getTaskSuggestions(description: string): Observable<TaskSuggestion[]> {
+    return this.http.post<TaskSuggestion[]>(`${this.apiUrl}/suggestions`, { description });
   }
 }

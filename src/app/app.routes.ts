@@ -39,6 +39,7 @@ import {PredictWorkflowComponent} from './predict-workflow/predict-workflow.comp
 import { ProjectDetailsComponent } from './project/project-details/project-details.component';
 import { ProjectEstimateComponent } from './project/project-estimate/project-estimate.component';
 import { TaskDetailsComponent } from './task/task-details/task-details.component';
+import { OpeniaEstimateComponent } from './project/openia-estimate/openia-estimate.component';
 
 
 export const routes: Routes = [
@@ -88,7 +89,7 @@ export const routes: Routes = [
         { path: 'projects/estimate/:id', component: ProjectEstimateComponent },
         { path: 'task-details', component: TaskDetailsComponent },
         { path: 'projects/view/:id', component: ProjectDetailsComponent},
-
+        { path: 'estimates', component: OpeniaEstimateComponent },
         { path: 'tasks', component: TaskComponent },
         { path: 'tasks/add', component: TaskFormComponent },
         { path: 'tasks/edit/:id', component: TaskFormComponent },
