@@ -10,14 +10,13 @@ import { EstimationResult } from '../models/estimationResult.model';
 })
 export class ProjectService {
   private apiUrl = 'http://localhost:8400/timeforge/projects';
- 
+
    constructor(private http: HttpClient) {}
- 
- 
+
+
    getAllProjects(): Observable<Project[]> {
     return this.http.get<Project[]>(this.apiUrl);
   }
-
 
   getProjectById(id: string): Observable<Project> {
     return this.http.get<Project>(`${this.apiUrl}/${id}`);
@@ -75,4 +74,10 @@ export class ProjectService {
   estimateAndCreateProject(project: Project): Observable<Project> {
     return this.http.post<Project>(`${this.apiUrl}/estimateDescription`, project);
   }
+
+
+  getProjectDashboardStats(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/dashboard-stats`);
+  }
+
 }

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Goal } from './goal.model';
 import { GoalService } from './goal.service';
-import { Categorie } from './categorie.model';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, NgIf } from '@angular/common';
+import emailjs from 'emailjs-com';
 
 @Component({
   selector: 'app-goal-form',
@@ -15,10 +15,15 @@ import { CommonModule, NgIf } from '@angular/common';
 })
 export class GoalFormComponent implements OnInit {
   goal: Goal = { title: '', description: '' };
-  isEdit: boolean = false;
-  serverError: string = '';
-  categories: Categorie[] = [];
-  selectedCategoryId: string = '';
+  isEdit = false;
+  serverError = '';
+  estimatedDuration: number | null = null;
+  showEstimate = false;
+
+  newCategory = {
+    libelle: '',
+    description: ''
+  };
 
   constructor(
     private goalService: GoalService,
@@ -27,78 +32,123 @@ export class GoalFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.goalService.getAllCategories().subscribe(cats => {
-      this.categories = cats;
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.isEdit = true;
+      this.goalService.getGoalById(id).subscribe(data => {
+        this.goal = data;
 
-      const id = this.route.snapshot.paramMap.get('id');
-      if (id) {
-        this.isEdit = true;
-        this.goalService.getGoalById(id).subscribe(data => {
-          this.goal = data;
-          if (data.categories && data.categories.length > 0) {
-            this.selectedCategoryId = data.categories[0].categorie_id!;
-          }
-          this.calculateEndDate();
-        });
+      });
+    }
+  }
+
+  checkLibelleAndEstimate(): void {
+    const libelle = this.newCategory.libelle.trim();
+    if (!libelle) {
+      this.showEstimate = false;
+      this.estimatedDuration = null;
+      return;
+    }
+
+    this.goalService.getEstimatedDurationDays(libelle).subscribe({
+      next: (duration) => {
+        if (duration === null || duration === undefined) {
+          this.showEstimate = false;
+          this.estimatedDuration = null;
+          return;
+        }
+
+        this.estimatedDuration = duration;
+        this.showEstimate = true;
+        this.newCategory.description = `${duration} jours`;
+      },
+      error: () => {
+        this.showEstimate = false;
+        this.estimatedDuration = null;
       }
     });
   }
 
-  calculateEndDate(): void {
-    if (!this.goal.startDate || !this.selectedCategoryId) return;
-
-    const startDate = new Date(this.goal.startDate);
-    let endDate = new Date(startDate);
-    const selectedCat = this.categories.find(c => c.categorie_id === this.selectedCategoryId);
-
-    if (selectedCat) {
-      const lib = selectedCat.libelle.toLowerCase();
-      switch (lib) {
-        case 'urgence': endDate.setHours(endDate.getHours() + 12); break;
-        case 'pomodoro': endDate.setMinutes(endDate.getMinutes() + 25); break;
-        case 'projet court': endDate.setDate(endDate.getDate() + 7); break;
-        case 'projet moyen': endDate.setMonth(endDate.getMonth() + 1); break;
-        case 'projet long': endDate.setMonth(endDate.getMonth() + 6); break;
-        case 'objectif perseonnl': endDate.setMonth(endDate.getMonth() + 3); break;
-        case 'objectif professionnel': endDate.setFullYear(endDate.getFullYear() + 1); break;
-        case 'santé': endDate.setDate(endDate.getDate() + 1); break;
-        case 'collaboration': endDate.setDate(endDate.getDate() + 14); break;
-        case 'apprentissage': endDate.setDate(endDate.getDate() + 28); break;
-        case 'milestone': endDate.setMonth(endDate.getMonth() + 2); break;
-        case 'analyse productivité': endDate.setDate(endDate.getDate() + 30); break;
-        default: endDate.setDate(endDate.getDate() + 3); break;
-      }
-      this.goal.endDate = endDate;
-    }
-  }
-
   saveGoal(): void {
+    this.serverError = ''; // reset erreur
+
     if (this.goal.title.trim().length < 3 || this.goal.description.trim().length < 5) {
-      this.serverError = "Veuillez vérifier les champs : titre (3+) et description (5+ caractères)";
+      this.serverError = 'Veuillez remplir les champs correctement.';
       return;
     }
 
-    const selectedCat = this.categories.find(c => c.categorie_id === this.selectedCategoryId);
-    if (selectedCat) {
-      this.goal.categories = [selectedCat];
+    if (!this.newCategory.libelle) {
+      this.serverError = 'Complétez la catégorie.';
+      return;
     }
 
-    this.serverError = '';
+    if (!this.goal.startDate || !this.goal.endDate) {
+      this.serverError = 'Veuillez sélectionner une date de début et une date de fin.';
+      return;
+    }
 
-    if (this.isEdit) {
-      if (!this.goal.goal_id) {
-        console.error('ID invalide');
-        return;
+    const start = new Date(this.goal.startDate);
+    const end = new Date(this.goal.endDate);
+    const diffTime = end.getTime() - start.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 3600 * 24));
+
+    const expectedDuration = this.estimatedDuration ?? parseInt(this.newCategory.description);
+
+    if (isNaN(expectedDuration)) {
+      this.serverError = 'La durée n’est pas valide.';
+      return;
+    }
+
+    if (diffDays !== expectedDuration) {
+      this.serverError = `⚠️ La durée entre les deux dates est de ${diffDays} jours, alors que la durée attendue est de ${expectedDuration} jours.`;
+      return;
+    }
+
+    const payload = {
+      goal: {
+        title: this.goal.title,
+        description: this.goal.description,
+        startDate: this.goal.startDate,
+        endDate: this.goal.endDate
+      },
+      categories: [
+        {
+          libelle: this.newCategory.libelle,
+          description: this.newCategory.description
+        }
+      ]
+    };
+
+    this.goalService.createGoalWithCategories(payload).subscribe({
+      next: () => {
+        // Envoi de l'e-mail après création
+        const emailParams = {
+          title: this.goal.title,
+          description: this.goal.description,
+          startDate: this.goal.startDate,
+          endDate: this.goal.endDate,
+          libelle: this.newCategory.libelle,
+          duration: this.estimatedDuration ?? this.newCategory.description,
+          to_email: 'mzoughi.mahdi@esprit.tn'
+        };
+
+        emailjs.send(
+          'service_pbrsy9b',        // ton SERVICE_ID
+          'template_8yzvs5q',       // ton TEMPLATE_ID
+          emailParams,
+          'ID0U3W2KxG6kY1JV0'       // ta clé publique (PUBLIC_KEY)
+        ).then((result) => {
+          console.log('✅ Email envoyé !', result.text);
+        }).catch((error) => {
+          console.error('❌ Erreur lors de l’envoi de l’e-mail :', error);
+        });
+
+        this.router.navigate(['/goals']);
+      },
+      error: (err) => {
+        this.serverError = err.error;
       }
-      this.goalService.updateGoal(this.goal.goal_id, this.goal).subscribe({
-        next: () => this.router.navigate(['/goals']),
-        error: (err) => this.serverError = err.error
-      });
-    } else {
-      this.goalService.createGoal(this.goal).subscribe({
-        next: () => this.router.navigate(['/goals']),
-        error: (err) => this.serverError = err.error
-      });
-    }
+    });
   }
+
 }

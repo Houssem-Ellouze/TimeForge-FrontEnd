@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {NgForOf, NgIf} from '@angular/common';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {HttpClient} from '@angular/common/http';
-import {StrategicparternshipService} from './strategicparternship.service';
+
 
 @Component({
   selector: 'app-strategicparternship',
@@ -12,6 +12,7 @@ import {StrategicparternshipService} from './strategicparternship.service';
     NgIf
   ],
   templateUrl: './strategicparternship.component.html',
+  standalone: true,
   styleUrl: './strategicparternship.component.css'
 })
 export class StrategicparternshipComponent implements OnInit {

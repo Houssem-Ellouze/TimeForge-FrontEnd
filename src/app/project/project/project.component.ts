@@ -27,7 +27,7 @@ projects: Project[] = [];
     this.loadProjects();
     setTimeout(() => {
       this.showAnimation = false;
-    }, 6000);
+    }, 3000);
   }
   loadProjects(): void {
     this.projectService.getAllProjects().subscribe(data => {

@@ -15,8 +15,6 @@ import {NgxPaginationModule} from 'ngx-pagination';
   imports: [
     NgForOf,
     CommonModule,
-    RouterLink,
-    RouterLinkActive,
     FormsModule,
     NgxPaginationModule
   ],
@@ -37,7 +35,7 @@ export class ListWorkspacesComponent implements OnInit {
     // Hide the animation after 5 seconds and show the workflow content
     setTimeout(() => {
       this.showAnimation = false;
-    }, 6000);
+    }, 3000);
   }
 
   constructor(private workspaceService: WorkspaceService , protected router : Router) {}
