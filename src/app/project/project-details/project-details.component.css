@@ -1,73 +1,95 @@
 .task-container {
-    max-width: 1000px;
-    margin: 3rem auto;
-    padding: 2rem;
-    background: #fdfdfd;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
-    border-radius: 20px;
-    font-family: 'Inter', sans-serif;
-  }
-  
-  .task-title {
-    text-align: center;
-    font-size: 2rem;
-    color: #2c3e50;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-  }
-  
-  .task-table-wrapper {
-    overflow-x: auto;
-  }
-  
-  .task-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  
-  .task-table thead {
-    background-color: #f4f6f8;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    color: #7b8a97;
-    letter-spacing: 1px;
-  }
-  
-  .task-table th, .task-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid #eaeaea;
-  }
-  
-  .task-table tbody tr:hover {
-    background-color: #f9fafc;
-    transition: background 0.2s ease-in-out;
-  }
-  
-  .priority {
-    padding: 0.4em 0.8em;
-    border-radius: 999px;
-    font-weight: 500;
-    font-size: 0.85rem;
-    display: inline-block;
-    text-align: center;
-  }
-  
-  .priority.high {
-    background-color: #ff6b6b;
-    color: white;
-  }
-  
-  .priority.medium {
-    background-color: #ffe066;
-    color: #5c5c00;
-  }
-  
-  .priority.low {
-    background-color: #51cf66;
-    color: white;
-  }
-  
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  transition: transform 0.3s ease;
+}
+.task-container:hover {
+  transform: scale(1.01);
+}
+
+.task-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #34495e;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-add {
+  display: block;
+  margin: 0 auto 2rem;
+  background-color: #3498db;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-add:hover {
+  background-color: #2980b9;
+}
+
+.task-table-wrapper {
+  overflow-x: auto;
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.task-table thead {
+  background-color: #ecf0f1;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  letter-spacing: 1px;
+}
+
+.task-table th, .task-table td {
+  padding: 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.task-table tbody tr:hover {
+  background-color: #f1fafe;
+  transition: background 0.2s ease-in-out;
+}
+
+.priority {
+  padding: 0.4em 0.8em;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  display: inline-block;
+  text-align: center;
+}
+
+.priority.high {
+  background-color: #e74c3c;
+  color: white;
+}
+.priority.medium {
+  background-color: #f1c40f;
+  color: #5c5c00;
+}
+.priority.low {
+  background-color: #2ecc71;
+  color: white;
+}

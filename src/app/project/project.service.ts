@@ -43,16 +43,8 @@ export class ProjectService {
   getTasksByProjectBoard(projectId: string): Observable<Task[]> {
     return this.http.get<Task[]>(`${this.apiUrl}/${projectId}/board/tasks`);
   }
-  createProjectWithEstimation(project: Project): Observable<Project> {
-    return this.http.post<Project>(`${this.apiUrl}/estimateDescription`, {
-      ...project,
-      isAIGenerated: true // Marquer les projets générés par IA
-    });
-  }
-  getAllAIGeneratedProjects(): Observable<Project[]> {
-    const params = new HttpParams().set('isAIGenerated', 'true');
-    return this.http.get<Project[]>(this.apiUrl, { params });
-  }
+
+
 
 
   estimateProject(project: Project): Observable<EstimationResult> {
@@ -72,7 +64,5 @@ export class ProjectService {
   getProjectsNotInBoard(): Observable<Project[]> {
     return this.http.get<Project[]>(`${this.apiUrl}/getProjectsNotInBoard`);
   }
-  estimateAndCreateProject(project: Project): Observable<Project> {
-    return this.http.post<Project>(`${this.apiUrl}/estimateDescription`, project);
-  }
+
 }

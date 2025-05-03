@@ -6,8 +6,7 @@ import { CommonModule } from '@angular/common';
 import jsPDF from 'jspdf';
 import * as XLSX from 'xlsx';
 import {FormsModule} from '@angular/forms';
-import { TaskDetailsComponent } from '../task-details/task-details.component';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: 'app-task',
   imports: [RouterModule, CommonModule,FormsModule],
@@ -165,9 +164,9 @@ searchText: string = '';
     const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.tasks.map(task => ({
       'Task Name': task.name,
       'Description': task.description,
-      'Created At': task.createdAt ? task.createdAt.toISOString().split('T')[0] : 'N/A',
-      'Due Date': task.dueDate ? task.dueDate.toISOString().split('T')[0] : 'N/A',
-      'Priority': task.priority.charAt(0).toUpperCase() + task.priority.slice(1)
+      'Created At': task.createdAt,
+      'Due Date': task.dueDate,
+      'Priority': task.priority,
     })));
 
     const wb: XLSX.WorkBook = XLSX.utils.book_new();

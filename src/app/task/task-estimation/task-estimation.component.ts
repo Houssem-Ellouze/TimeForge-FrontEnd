@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 import { Task } from '../../models/task.model';
 import { TaskEstimation } from '../../models/taskEstimation.model';
 import { TaskService } from '../task.service';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({

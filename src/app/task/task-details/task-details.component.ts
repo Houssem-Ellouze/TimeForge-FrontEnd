@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Task } from '../../models/task.model';
 import { CommonModule } from '@angular/common';
-import {  MatDialogModule } from '@angular/material/dialog';
 import { TaskEstimationComponent } from "../task-estimation/task-estimation.component";
 import {  Router } from '@angular/router';
 

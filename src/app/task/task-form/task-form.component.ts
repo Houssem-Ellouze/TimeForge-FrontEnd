@@ -25,19 +25,19 @@ export class TaskFormComponent implements OnInit{
 
   oldTask: Task | null = null;
   isEdit = false;
-  // projects: Project[] = [];
+  projects: Project[] = [];
 
   constructor(
     private taskService: TaskService,
-    // private projectService: ProjectService,
+     private projectService: ProjectService,
     private route: ActivatedRoute,
     private router: Router
   ) {}
   
   ngOnInit(): void {
-    // this.projectService.getAllProjects().subscribe(data => {
-    //   this.projects = data;
-    // });
+    this.projectService.getAllProjects().subscribe(data => {
+      this.projects = data;
+    });
   
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
@@ -61,13 +61,19 @@ export class TaskFormComponent implements OnInit{
       ...this.task,
       history: [...(this.task.history || []), historyEntry]
     };
+    console.log('Mode édition détecté, mise à jour de la tâche :', this.task);
 
     if (this.isEdit && this.task._id) {
+      console.log("aaaaaaaaaa",this.task)
+
       this.taskService.updateTask(taskToSave).subscribe(() => {
         this.router.navigate(['/tasks']);
       });
     } else {
+      console.log('Mode création détecté, envoi de la tâche au backend...');
+
       this.taskService.createTask(taskToSave).subscribe(newTask => {
+
         this.task = newTask;
         this.router.navigate(['/tasks']);
       });
