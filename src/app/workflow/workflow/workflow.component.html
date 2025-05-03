@@ -6,8 +6,7 @@
     background="transparent"
     speed="2"
     loop
-    autoplay
-    style="width: 80%; max-width: 600px; height: auto;">
+    autoplay>
   </dotlottie-player>
 </div>
 
@@ -37,6 +36,8 @@
       <tr>
         <th>Workflow Name</th>
         <th>Steps</th>
+        <th>Start Date</th>
+        <th>End Date</th>
         <th>Actions</th>
       </tr>
       </thead>
@@ -48,6 +49,9 @@
             }">
         <td>{{ workflow.workflowName }}</td>
         <td>{{ workflow.steps.join(', ') }}</td>
+        <td>{{ workflow.startDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ workflow.endDate | date:'yyyy-MM-dd' }}</td>
+
         <td>
           <div class="btn-container d-flex justify-content-center">
             <button class="btn btn-warning btn-sm mx-1" [routerLink]="['/workflows/edit', workflow.id]">

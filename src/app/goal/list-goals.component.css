@@ -12,6 +12,12 @@
   z-index: 1000;
 }
 
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
 /* 🎯 Logo */
 .nav-logo .logo {
   font-size: 24px;
@@ -75,7 +81,7 @@
 
 /* 🌟 Conteneur principal */
 .container {
-  max-width: 900px;
+  width: 100%;
   margin: 40px auto;
   background: linear-gradient(135deg, #ffffff, #f8f9fa);
   padding: 25px;
@@ -286,28 +292,13 @@ h2 {
   box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
 }
 
-/* 🌟 Alert Message */
-.alert {
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: bold;
-  background-color: #fff3cd;
-  color: #856404;
-  border: 1px solid #ffeeba;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
 /* 🌟 Animation */
 .goal-animation {
-  display: block;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  display : flex;
   position: relative;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 135px;
+  height: 80%;
+  width: 80%;
+  left: 170px;
+
 }
+

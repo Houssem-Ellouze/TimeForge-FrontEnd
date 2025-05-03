@@ -21,11 +21,14 @@
   </button>
 
   <input
+
     type="text"
     class="form-control search-input"
     [(ngModel)]="searchText"
     placeholder="Search Tasks..."
   />
+
+
 
   <button class="btn btn-danger" (click)="exportToPDF()" aria-label="Export as PDF">
     <i class="fas fa-file-pdf"></i> Export PDF
