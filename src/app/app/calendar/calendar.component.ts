@@ -453,7 +453,7 @@ export class CalendarComponent {
           this.appointments.push({
             endTime: '',
             startTime: '',
-            id: `${project.project_id}-${i}`,
+            id: `${project.projet_id}-${i}`,
             title: `${project.title} (${project.category})`, // Ajoute la catégorie si utile
             date: date
           });
