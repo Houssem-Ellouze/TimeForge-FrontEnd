@@ -296,5 +296,25 @@ h2 {
   top: 0;
   right: 0;
   bottom: 0;
-  left: 350px;
+  left: 650px;
+}
+.exit-button-container {
+  display: flex;
+  justify-content: flex-start; /* align left */
+}
+
+.exit-button {
+  font-weight: bold;
+  padding: 8px 16px;
+  background-color: #dc3545; /* Rouge Bootstrap */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.exit-button:hover {
+  background-color: #b02a37; /* Rouge foncé au survol */
+  transform: scale(1.05);
+  color: #fff;
 }

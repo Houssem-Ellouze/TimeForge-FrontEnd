@@ -1,3 +1,8 @@
+<div class="exit-button-container mb-3">
+  <button class="btn btn-secondary exit-button" [routerLink]="['/projects']">
+    <i class="bi bi-box-arrow-left me-2"></i> 
+  </button>
+</div>
 <h2 class="text-center mb-4" style="color: #004085; font-weight: bold;">
   ✅ Liste of Tasks
 </h2>
@@ -30,6 +35,7 @@
   <button class="btn btn-danger" (click)="exportToPDF()" aria-label="Export as PDF">
     <i class="fas fa-file-pdf"></i> Export PDF
   </button>
+
 </div>
 
 <!-- ➕ Ajouter une tâche -->
@@ -37,6 +43,7 @@
   <button class="btn-add btn-primary" [routerLink]="['/tasks/add']">
     ➕ Add Task
   </button>
+
 </div>
 
 <!-- 📋 Tableau des tâches -->
@@ -76,9 +83,5 @@
       </tr>
     </tbody>
   </table>
-  <div class="d-flex justify-content-center mb-4">
-    <a class="btn btn-outline-primary" [routerLink]="['/projects']">
-      <i class="fas fa-arrow-circle-left"></i> Return to Project
-    </a>
-  </div>
+
 </div>
