@@ -1,42 +1,67 @@
-<div class="container">
-    <div class="card p-4 shadow-sm">
-      <h2 class="text-center mb-4">{{ isEdit ? 'Update' : 'Create' }} a Column</h2>
-  
+<div class="container my-5">
+  <div class="card shadow-lg rounded-4 border-0">
+    <div class="card-body p-5">
+      <h2 class="text-center mb-4 text-primary fw-bold">
+        {{ isEdit ? '🛠️ Update' : '🆕 Create' }} a Column
+      </h2>
+
       <form #columnForm="ngForm" (ngSubmit)="saveColumn(columnForm)" novalidate>
-        <!-- Champ nom -->
-        <div class="mb-3">
-          <label for="name" class="form-label fw-bold">Column Name</label>
+
+        <!-- Column Name -->
+        <div class="mb-4">
+          <label for="name" class="form-label fw-semibold">📌 Column Name</label>
           <input
             type="text"
             id="name"
-            class="form-control"
+            class="form-control shadow-sm"
             [(ngModel)]="column.name"
             name="name"
             required
             minlength="3"
-            placeholder="Enter column name"
+            maxlength="50"
+            placeholder="e.g., To Do, In Progress, Done"
+            #nameCtrl="ngModel"
+            [class.is-invalid]="nameCtrl.invalid && nameCtrl.touched"
           />
+          <div class="invalid-feedback" *ngIf="nameCtrl.invalid && nameCtrl.touched">
+            <p *ngIf="nameCtrl.errors?.['required']">Column name is required.</p>
+            <p *ngIf="nameCtrl.errors?.['minlength']">Minimum 3 characters required.</p>
+            <p *ngIf="nameCtrl.errors?.['maxlength']">Maximum 50 characters allowed.</p>
+          </div>
         </div>
-  
-        <!-- Champ ordre -->
-        <div class="mb-3">
-          <label for="order" class="form-label fw-bold">Order</label>
+
+        <!-- Column Order -->
+        <div class="mb-4">
+          <label for="order" class="form-label fw-semibold">🔢 Order</label>
           <input
             type="number"
             id="order"
-            class="form-control"
+            class="form-control shadow-sm"
             [(ngModel)]="column.order"
             name="order"
             required
             min="0"
-            placeholder="Enter column order"
+            placeholder="Enter column order (e.g., 0, 1, 2...)"
+            #orderCtrl="ngModel"
+            [class.is-invalid]="orderCtrl.invalid && orderCtrl.touched"
           />
+          <div class="invalid-feedback" *ngIf="orderCtrl.invalid && orderCtrl.touched">
+            <p *ngIf="orderCtrl.errors?.['required']">Order is required.</p>
+            <p *ngIf="orderCtrl.errors?.['min']">Order must be 0 or higher.</p>
+          </div>
         </div>
-  
-        <!-- Boutons -->
-        <button type="submit" class="btn btn-success me-2" [disabled]="columnForm.invalid">💾 Save Column</button>
-        <button type="button" class="btn btn-secondary" (click)="router.navigate(['/columns'])">❌ Cancel</button>
+
+        <!-- Buttons -->
+        <div class="btn-container">
+          <button type="submit" class="btn btn-custom btn-save" [disabled]="columnForm.invalid">
+            💾 {{ isEdit ? 'Update' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-custom btn-cancel" (click)="router.navigate(['/columns'])">
+            ❌ Cancel
+          </button>
+        </div>
+
       </form>
     </div>
   </div>
-  
+</div>

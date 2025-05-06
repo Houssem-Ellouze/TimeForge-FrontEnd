@@ -70,6 +70,7 @@ import {ProjectsManagementDashComponent} from './projects-management-dash/projec
 import {PerformanceManagementComponent} from './performance-management/performance-management.component';
 import {WorkflowDashComponent} from './workflow-dash/workflow-dash.component';
 import {WorkspaceDashComponent} from './workspace-dash/workspace-dash.component';
+import { TaskEstimateComponent } from './project/task-estimate/task-estimate.component';
 import {RewardDashComponent} from './reward-dash/reward-dash.component';
 
 
@@ -126,10 +127,11 @@ export const routes: Routes = [
         { path: 'rewards/edit/:id', component: RewardFormComponent },
         { path: 'projects', component: ProjectComponent },
         { path: 'projects/add', component: ProjectFormComponent },
-        { path: 'projects/add', component: ProjectFormComponent },
         { path: 'projects/edit/:id', component: ProjectFormComponent },
         { path: 'projects/estimate', component: ProjectEstimateComponent },
         { path: 'projects/estimate/:id', component: ProjectEstimateComponent },
+        { path: 'estimates', component: TaskEstimateComponent },
+
         { path: 'task-details', component: TaskDetailsComponent },
         { path: 'projects/view/:id', component: ProjectDetailsComponent},
         { path: 'tasks', component: TaskComponent },
