@@ -1,9 +1,12 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Router, RouterLink, RouterLinkActive, RouterOutlet, UrlTree} from '@angular/router';
 import {User, UserService} from '../../user/user.service';
-import {NgIf} from '@angular/common';
+import {AsyncPipe, NgClass, NgForOf, NgIf} from '@angular/common';
 import {Subscription} from 'rxjs';
 import {UserStateService} from '../../user/user-state-service.service';
+import {NotificationModel} from '../../models/notification.model';
+import {NotificationService} from '../../chat/NotificationService/notification.service';
+import {CollaborationService} from '../../collaboration/collaboration.service';
 
 @Component({
   selector: 'app-private-layout',
@@ -12,23 +15,29 @@ import {UserStateService} from '../../user/user-state-service.service';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
-    NgIf
+    NgIf,
+    NgForOf,
+    AsyncPipe,
+    NgClass
   ],
   standalone: true,
   styleUrls: ['./private-layout.component.css']
 })
 export class PrivateLayoutComponent implements OnInit,OnDestroy {
+
   private userSubscription!: Subscription;
   user: any = null;
-
+  hasNewNotification = false;
+  notifications: NotificationModel[] = [];
   users: User[] = [];
-
   currentTime: string = '';
   private intervalId: any;
 
   constructor(private router: Router,
               private userService: UserService,
-              private userStateService: UserStateService
+              private userStateService: UserStateService,
+              private collabService:CollaborationService,
+              private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -39,6 +48,10 @@ export class PrivateLayoutComponent implements OnInit,OnDestroy {
       try {
         this.user = JSON.parse(userData);
         this.userStateService.updateUser(this.user);
+        this.notificationService.connect(this.user.id, (notification: NotificationModel) => {
+          this.notifications.unshift(notification);
+          this.hasNewNotification = true; // 🔴 Turn bell red
+        });
       } catch (error) {
         console.error('Error parsing user data:', error);
         this.clearInvalidUserData();
@@ -49,6 +62,7 @@ export class PrivateLayoutComponent implements OnInit,OnDestroy {
 
     this.loadUsers();
 
+    this.loadNotifications(); // still uses collabService
     this.updateTime();
     this.intervalId = setInterval(() => this.updateTime(), 1000);
   }
@@ -80,6 +94,10 @@ export class PrivateLayoutComponent implements OnInit,OnDestroy {
     wrapper?.classList.toggle('toggled');
   }
 
+  onNotificationDropdownClick(): void {
+    this.hasNewNotification = false; // ⚪ Turn bell back to white
+  }
+
 
   logout(): void {
     // Clear the token and user data from localStorage
@@ -94,4 +112,27 @@ export class PrivateLayoutComponent implements OnInit,OnDestroy {
     if (!this.user?.photoBase64 || !this.user.photoContentType) return null;
     return `data:${this.user.photoContentType};base64,${this.user.photoBase64}`;
   }
+  getCollabById(id: string): void {
+    console.log('Collab ID:', id);
+    this.collabService.getCollabById(id).subscribe(collab => {
+      console.log("Returned collaboration:", collab);
+      this.router.navigate(['/chat', id.toString()]);
+    });
+  }
+
+
+  loadNotifications(): void {
+    const userId = this.user.id;
+    if (!userId) {
+      console.error('No user ID found in localStorage.');
+      return;
+    }
+
+    this.collabService.getNotificationsByUser(userId).subscribe({
+      next: (notifications) => this.notifications = notifications,
+      error: (err) => console.error('Failed to load notifications:', err)
+    });
+
+  }
+
 }

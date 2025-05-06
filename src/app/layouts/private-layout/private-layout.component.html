@@ -35,13 +35,6 @@
               </a>
             </li>
 
-            <!-- Notification Icon -->
-            <li class="nav-item me-3">
-              <a routerLink="/notifications" class="nav-link text-white" title="Notifications">
-                <i class="fas fa-bell fa-lg"></i>
-              </a>
-            </li>
-
             <!-- Digital Clock -->
             <li class="nav-item me-3">
               <div class="digital-clock">
@@ -58,6 +51,32 @@
             </a>
 
 
+
+            <li class="nav-item dropdown">
+              <a *ngIf="user"
+                 class="nav-link dropdown-toggle"
+                 [ngClass]="hasNewNotification ? 'text-danger' : 'text-white'"
+                 href="#"
+                 id="notificationDropdown"
+                 role="button"
+                 data-bs-toggle="dropdown"
+                 aria-expanded="false"
+                 (click)="onNotificationDropdownClick()">
+                <i class="fas fa-bell"></i> Notifications
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-scrollable" aria-labelledby="notificationDropdown">
+                <li *ngFor="let notification of notifications" style="  cursor: pointer;">
+                  <a class="dropdown-item" (click)="getCollabById(notification.chatContextId!)">
+                    <i class="fas fa-info-circle me-2 text-success"></i> you received a message: {{notification.content}}
+                  </a>
+                </li>
+                <li *ngIf="(notifications)?.length === 0">
+                  <span class="dropdown-item text-muted">No notifications</span>
+                </li>
+              </ul>
+
+            </li>
 
             <!-- User Dropdown -->
             <li class="nav-item dropdown">
@@ -82,11 +101,6 @@
                     <i class="fas fa-user me-2"></i> Profile
                   </a>
                 </li>
-                <li>
-                  <a class="dropdown-item" routerLink="/notifications">
-                    <i class="fas fa-bell me-2"></i> Notifications
-                  </a>
-                </li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                   <a class="dropdown-item" (click)="logout()">
@@ -94,7 +108,7 @@
                   </a>
                 </li>
               </ul>
-            </li>
+
           </ul>
         </div>
       </div>

@@ -18,7 +18,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-chat',
   imports: [
-    CommonModule, 
+    CommonModule,
     FormsModule,
     RouterModule,
     ReactiveFormsModule,
@@ -27,6 +27,7 @@ import Swal from 'sweetalert2';
     MatFormFieldModule
   ],
   templateUrl: './chat.component.html',
+  standalone: true,
   styleUrl: './chat.component.css'
 })
 export class ChatComponent implements OnInit, AfterViewChecked{
@@ -36,12 +37,12 @@ export class ChatComponent implements OnInit, AfterViewChecked{
   collaboration: Collaboration = { title: '', userIds: [], chatType: '' };
 
   user: User;
-  newMessageContent: string = ''; 
+  newMessageContent: string = '';
   selectedMembres: User[] = [];
-  userId: string = ''; 
+  userId: string = '';
   submitted: boolean = true;
 
-  
+
   membres$: Observable<User[]>;
   filteredMembres$: Observable<User[]>;
   constructor(
@@ -68,24 +69,24 @@ export class ChatComponent implements OnInit, AfterViewChecked{
       }, 100);
       return;
     }
-  
+
     // Proceed with normal init only after reload
     this.route.params.subscribe(params => {
       this.collabId = params['id'];
       const user = JSON.parse(localStorage.getItem('user')!);
       this.userId = user?.id;
       this.getCollabById(this.collabId!);
-  
+
       this.webSocketService.connect(this.userId, this.collabId!, (message) => {
         this.onWebSocketMessage(message);
       });
     });
-  
+
     this.getChatsByCollabId();
     this.initForm();
     this.refreshAvailableMembers();
   }
-  
+
   messages = [];
 
 
@@ -99,22 +100,22 @@ export class ChatComponent implements OnInit, AfterViewChecked{
       })
     );
   }
-  
+
     myForm: any;
-    
+
     initForm() {
       this.myForm = this.formBuilder.group({
         userId: ['', Validators.required]
       });
     }
-    
+
 
     addUsersToChat(): void {
       this.submitted = true;
-    
+
       if (this.myForm.valid) {
         const selectedUserId = this.myForm.value.userId;
-    
+
         this.chatService.addUserToChat(this.collabId, selectedUserId).subscribe(
           () => {
             this.userService.getUserById(selectedUserId).subscribe(user => {
@@ -123,17 +124,17 @@ export class ChatComponent implements OnInit, AfterViewChecked{
                 senderId: null,
                 groupChatId: this.collabId!
               };
-    
+
               this.chatService.addChat(systemMessage, this.collabId!, null).subscribe(() => {
                 this.webSocketService.sendMessage(systemMessage.content, this.collabId!, null);
               });
             });
-    
+
             // ✅ Add the user ID to the in-memory list
             if (!this.collaboration.userIds.includes(selectedUserId)) {
               this.collaboration.userIds.push(selectedUserId);
             }
-    
+
             Swal.fire({
               icon: 'success',
               title: 'User Added',
@@ -141,7 +142,7 @@ export class ChatComponent implements OnInit, AfterViewChecked{
               timer: 2000,
               showConfirmButton: false
             });
-    
+
             this.myForm.reset();
             this.filterMemebres('');
             this.refreshAvailableMembers(); // Now works correctly
@@ -157,9 +158,9 @@ export class ChatComponent implements OnInit, AfterViewChecked{
         );
       }
     }
-    
-    
-    
+
+
+
   scrollToBottom(): void {
     try {
       this.chatBody.nativeElement.scrollTop = this.chatBody.nativeElement.scrollHeight;
@@ -182,7 +183,7 @@ export class ChatComponent implements OnInit, AfterViewChecked{
   }
   onWebSocketMessage(message: any) {
     console.log('New WebSocket message:', message);
-  
+
     this.messages.push({
       senderId: message.senderId,
       sender: message.senderId === null
@@ -206,7 +207,7 @@ export class ChatComponent implements OnInit, AfterViewChecked{
       this.chatService.getChatsbByCollabId(this.collabId).subscribe({
         next: (chats) => {
           console.log('Chats:', chats);
-  
+
           this.messages = chats.map(chat => ({
             senderId: chat.senderId,
             sender: chat.senderId,
@@ -217,12 +218,12 @@ export class ChatComponent implements OnInit, AfterViewChecked{
                 ? 'sent'
                 : 'received'
           }));
-  
+
           // Get unique sender IDs, excluding null, 'null', and current user
           const uniqueSenderIds = [
             ...new Set(chats.map(chat => chat.senderId))
           ].filter(id => id && id !== this.userId && id !== 'null');
-  
+
           // Fetch and assign user names
           uniqueSenderIds.forEach(senderId => {
             this.userService.getUserById(senderId).subscribe(user => {
@@ -233,7 +234,7 @@ export class ChatComponent implements OnInit, AfterViewChecked{
               });
             });
           });
-  
+
           // Label current user's messages
           this.messages.forEach(message => {
             if (message.sender === this.userId) {
@@ -242,7 +243,7 @@ export class ChatComponent implements OnInit, AfterViewChecked{
               message.sender = 'System';
             }
           });
-  
+
           this.scrollToBottom();
         },
         error: (err) => {
