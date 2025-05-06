@@ -72,6 +72,7 @@ import {WorkflowDashComponent} from './workflow-dash/workflow-dash.component';
 import {WorkspaceDashComponent} from './workspace-dash/workspace-dash.component';
 import { TaskEstimateComponent } from './project/task-estimate/task-estimate.component';
 import {RewardDashComponent} from './reward-dash/reward-dash.component';
+import {ChatComponent} from './chat/chat.component';
 
 
 export const routes: Routes = [
@@ -169,10 +170,11 @@ export const routes: Routes = [
         { path: 'PerformanceManagement', component: PerformanceManagementComponent},
         { path: 'WorkflowDash', component: WorkflowDashComponent},
         { path: 'WorkspaceDash', component: WorkspaceDashComponent },
-        { path: 'RewardDash', component: RewardDashComponent }
+        { path: 'RewardDash', component: RewardDashComponent },
+        { path: 'chat/:id', component: ChatComponent }
 
 
-//RewardDashComponent
+//ChatComponent
 
       ]
   },
