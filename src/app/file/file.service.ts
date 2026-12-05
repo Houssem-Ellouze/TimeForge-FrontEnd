@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class FileService {
 
-  private baseUrl = 'http://localhost:8500/timeforge/files';
+  private baseUrl = '/gateway/files';
 
   constructor(private http: HttpClient) {}
 

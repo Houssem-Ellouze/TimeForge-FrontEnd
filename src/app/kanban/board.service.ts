@@ -8,7 +8,7 @@ import { Board } from '../models/board.model';
 })
 export class BoardService {
 
-  private apiUrl = 'http://localhost:8400/timeforge/boards';
+  private apiUrl = '/gateway/boards';
    
     constructor(private http: HttpClient) { }
     private httpOptions = {

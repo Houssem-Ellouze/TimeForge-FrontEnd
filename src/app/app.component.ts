@@ -3,9 +3,7 @@ import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/route
 import {DotLottiePlayer } from '@dotlottie/player-component';
 
 
-import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 
-import {AuthInterceptor} from './auth.interceptor';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {AuthService} from './auth.service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -15,18 +13,9 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HttpClientModule, FormsModule, ReactiveFormsModule, DragDropModule],
+  imports: [RouterOutlet, FormsModule, ReactiveFormsModule, DragDropModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true, // Add this interceptor to the chain
-    },
-    JwtHelperService,  // Register the JwtHelperService
-    AuthService        // Register the AuthService
-  ],
   standalone: true
 })
 export class AppComponent implements OnInit {

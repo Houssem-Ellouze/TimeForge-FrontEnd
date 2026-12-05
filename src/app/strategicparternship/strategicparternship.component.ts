@@ -32,7 +32,7 @@ export class StrategicparternshipComponent implements OnInit {
   }
 
   getPartnerships() {
-    this.http.get<any[]>('http://localhost:8100/timeforge/api/partnerships')
+    this.http.get<any[]>('/gateway/api/partnerships')
     .subscribe(data => this.partnerships = data);
   }
 
@@ -44,7 +44,7 @@ export class StrategicparternshipComponent implements OnInit {
         offers: this.partnershipForm.value.offers ? this.partnershipForm.value.offers.split(',').map((o: string) => o.trim()) : []
       };
 
-      this.http.post('http://localhost:8100/timeforge/api/partnerships/add', newPartnership)
+      this.http.post('/gateway/api/partnerships/add', newPartnership)
       .subscribe(() => {
         this.getPartnerships(); // Refresh list after adding
         this.partnershipForm.reset();
@@ -54,7 +54,7 @@ export class StrategicparternshipComponent implements OnInit {
 
   deletePartnership(id: string) {
     if (confirm('Are you sure you want to delete this partnership?')) {
-      this.http.delete(`http://localhost:8100/api/partnerships/${id}`)
+      this.http.delete(`/gateway/api/partnerships/${id}`)
       .subscribe(() => this.getPartnerships());
     }
   }

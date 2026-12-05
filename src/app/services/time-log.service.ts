@@ -10,7 +10,7 @@ import {environment} from '../environments/environment';
   providedIn: 'root'
 })
 export class TimeLogService {
-  private apiUrl = `${environment.apiUrl}/timeforge/api/time-logs`;
+  private apiUrl = `${environment.apiUrl}/api/time-logs`;
 
   constructor(private http: HttpClient) { }
 

@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class UserSearchService {
-  private apiUrl = 'http://localhost:8100/timeforge/users'; // Update this to your actual API endpoint
+  private apiUrl = '/gateway/users'; // Update this to your actual API endpoint
 
   constructor(private http: HttpClient) { }
 

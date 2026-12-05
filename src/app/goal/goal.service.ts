@@ -7,7 +7,7 @@ import { Goal } from './goal.model';
   providedIn: 'root'
 })
 export class GoalService {
-  private apiUrl = 'http://localhost:8200/timeforge/goals';
+  private apiUrl = '/gateway/goals';
 
   private httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -43,6 +43,6 @@ export class GoalService {
   }
 
   getDashboardStats(): Observable<any> {
-    return this.http.get<any>('http://localhost:8200/timeforge/goals/dashboard/stats');
+    return this.http.get<any>('/gateway/goals/dashboard/stats');
   }
 }

@@ -41,7 +41,7 @@ export class ForgotPasswordComponent implements OnInit {
 
     // Solution 1: Expect text response
     this.http.post(
-      'http://localhost:8100/timeforge/auth/forgot-password',
+      '/gateway/auth/forgot-password',
       { email },
       {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
@@ -63,7 +63,7 @@ export class ForgotPasswordComponent implements OnInit {
     /*
     // Solution 2: If you can modify backend to return JSON
     this.http.post<{message: string}>(
-      'http://localhost:8100/timeforge/auth/forgot-password',
+      '/gateway/auth/forgot-password',
       { email },
       { headers: { 'Content-Type': 'application/json' } }
     ).subscribe({

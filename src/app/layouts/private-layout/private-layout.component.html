@@ -28,10 +28,15 @@
               <i class="fas fa-home"></i>
             </a>
 
-            <!-- Messenger Icon -->
+            <!-- Messagerie de la plateforme (service de collaboration), même session Keycloak -->
             <li class="nav-item me-3">
-              <a routerLink="/collaborations" class="nav-link text-white" title="Messenger">
+              <a [href]="messagesUrl" class="nav-link text-white position-relative"
+                 [attr.aria-label]="unread > 0 ? 'Messagerie, ' + unread + ' message(s) non lu(s)' : 'Messagerie'"
+                 title="Messagerie">
                 <i class="fas fa-comments fa-lg"></i>
+                <span *ngIf="unread > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {{ unread > 99 ? '99+' : unread }}
+                </span>
               </a>
             </li>
 
@@ -52,31 +57,6 @@
 
 
 
-            <li class="nav-item dropdown">
-              <a *ngIf="user"
-                 class="nav-link dropdown-toggle"
-                 [ngClass]="hasNewNotification ? 'text-danger' : 'text-white'"
-                 href="#"
-                 id="notificationDropdown"
-                 role="button"
-                 data-bs-toggle="dropdown"
-                 aria-expanded="false"
-                 (click)="onNotificationDropdownClick()">
-                <i class="fas fa-bell"></i> Notifications
-              </a>
-
-              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-scrollable" aria-labelledby="notificationDropdown">
-                <li *ngFor="let notification of notifications" style="  cursor: pointer;">
-                  <a class="dropdown-item" (click)="getCollabById(notification.chatContextId!)">
-                    <i class="fas fa-info-circle me-2 text-success"></i> you received a message: {{notification.content}}
-                  </a>
-                </li>
-                <li *ngIf="(notifications)?.length === 0">
-                  <span class="dropdown-item text-muted">No notifications</span>
-                </li>
-              </ul>
-
-            </li>
 
             <!-- User Dropdown -->
             <li class="nav-item dropdown">

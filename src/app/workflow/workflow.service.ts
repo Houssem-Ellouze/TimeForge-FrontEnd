@@ -9,7 +9,7 @@ import { HttpHeaders } from '@angular/common/http';
 
 
 export class WorkflowService {
-  private apiUrl = 'http://localhost:8500/timeforge/workflows';
+  private apiUrl = '/gateway/workflows';
 
   constructor(private http: HttpClient) {}
 
@@ -27,13 +27,13 @@ export class WorkflowService {
   };
 
   createWorkflow(formData: FormData): Observable<any> {
-    const url = 'http://localhost:8500/timeforge/workflows/create';
+    const url = '/gateway/workflows/create';
     return this.http.post(url, formData);  // Utilisez .post sans spécifier Content-Type
   }
 
 
   updateWorkflow(id: string | undefined, formData: FormData): Observable<Workflow> {
-    const url = `http://localhost:8500/timeforge/workflows/update/${id}`;
+    const url = `/gateway/workflows/update/${id}`;
     return this.http.put<Workflow>(url, formData);
   }
 

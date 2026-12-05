@@ -43,7 +43,7 @@ export class PredictWorkflowComponent {
 
     const body = { steps };
 
-    this.http.post<any>('http://localhost:8501/predict', body).subscribe({
+    this.http.post<any>('/ml/workflow/predict', body).subscribe({
       next: (response) => {
         this.prediction = response.prediction;
         this.showAnimation = true; // Masquage de l'animation
