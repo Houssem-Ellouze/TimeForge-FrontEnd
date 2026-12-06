@@ -1,12 +1,11 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Router, RouterLink, RouterLinkActive, RouterOutlet, UrlTree} from '@angular/router';
+import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {User, UserService} from '../../user/user.service';
 import {AsyncPipe, NgClass, NgForOf, NgIf} from '@angular/common';
-import {Subscription} from 'rxjs';
+import {Subscription, switchMap, timer} from 'rxjs';
 import {UserStateService} from '../../user/user-state-service.service';
-import {NotificationModel} from '../../models/notification.model';
-import {NotificationService} from '../../chat/NotificationService/notification.service';
-import {CollaborationService} from '../../collaboration/collaboration.service';
+import {AuthService} from '../../auth.service';
+import {MESSAGES_URL, MessagingService} from '../../platform/messaging';
 
 @Component({
   selector: 'app-private-layout',
@@ -23,61 +22,56 @@ import {CollaborationService} from '../../collaboration/collaboration.service';
   standalone: true,
   styleUrls: ['./private-layout.component.css']
 })
-export class PrivateLayoutComponent implements OnInit,OnDestroy {
+export class PrivateLayoutComponent implements OnInit, OnDestroy {
 
-  private userSubscription!: Subscription;
+  /** Rafraîchissement du badge de la messagerie (le temps réel reste dans la messagerie elle-même). */
+  private static readonly UNREAD_REFRESH_MS = 30_000;
+
   user: any = null;
-  hasNewNotification = false;
-  notifications: NotificationModel[] = [];
   users: User[] = [];
   currentTime: string = '';
+  unread = 0;
+  readonly messagesUrl = MESSAGES_URL;
   private intervalId: any;
+  private unreadSubscription?: Subscription;
 
-  constructor(private router: Router,
-              private userService: UserService,
+  constructor(private userService: UserService,
               private userStateService: UserStateService,
-              private collabService:CollaborationService,
-              private notificationService: NotificationService,
+              private authService: AuthService,
+              private messaging: MessagingService,
   ) {}
 
   ngOnInit(): void {
-
-    // Safely get and parse user data
     const userData = localStorage.getItem('user');
     if (userData && userData !== 'undefined') {
       try {
         this.user = JSON.parse(userData);
         this.userStateService.updateUser(this.user);
-        this.notificationService.connect(this.user.id, (notification: NotificationModel) => {
-          this.notifications.unshift(notification);
-          this.hasNewNotification = true; // 🔴 Turn bell red
-        });
       } catch (error) {
         console.error('Error parsing user data:', error);
         this.clearInvalidUserData();
       }
-    } else {
-      this.user = null;
     }
 
     this.loadUsers();
-
-    this.loadNotifications(); // still uses collabService
+    this.unreadSubscription = timer(0, PrivateLayoutComponent.UNREAD_REFRESH_MS)
+      .pipe(switchMap(() => this.messaging.unreadCount()))
+      .subscribe(count => this.unread = count);
     this.updateTime();
     this.intervalId = setInterval(() => this.updateTime(), 1000);
   }
 
   updateTime(): void {
-    const now = new Date();
-    this.currentTime = now.toLocaleTimeString(); // or customize
+    this.currentTime = new Date().toLocaleTimeString();
   }
 
   ngOnDestroy(): void {
-    this.userSubscription?.unsubscribe();
+    this.unreadSubscription?.unsubscribe();
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
   }
+
   private clearInvalidUserData(): void {
     localStorage.removeItem('user');
     this.user = null;
@@ -89,50 +83,19 @@ export class PrivateLayoutComponent implements OnInit,OnDestroy {
       error: (err) => console.error('Failed to load users:', err)
     });
   }
+
   toggleSidebar() {
     const wrapper = document.getElementById('wrapper');
     wrapper?.classList.toggle('toggled');
   }
 
-  onNotificationDropdownClick(): void {
-    this.hasNewNotification = false; // ⚪ Turn bell back to white
-  }
-
-
+  /** Déconnexion Keycloak : quitte toute la plateforme, messagerie comprise. */
   logout(): void {
-    // Clear the token and user data from localStorage
-    localStorage.removeItem('jwtToken');
-    localStorage.removeItem('user');
-
-    // Redirect the user to the login page
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 
   getPhotoUrl(): string | null {
     if (!this.user?.photoBase64 || !this.user.photoContentType) return null;
     return `data:${this.user.photoContentType};base64,${this.user.photoBase64}`;
   }
-  getCollabById(id: string): void {
-    console.log('Collab ID:', id);
-    this.collabService.getCollabById(id).subscribe(collab => {
-      console.log("Returned collaboration:", collab);
-      this.router.navigate(['/chat', id.toString()]);
-    });
-  }
-
-
-  loadNotifications(): void {
-    const userId = this.user.id;
-    if (!userId) {
-      console.error('No user ID found in localStorage.');
-      return;
-    }
-
-    this.collabService.getNotificationsByUser(userId).subscribe({
-      next: (notifications) => this.notifications = notifications,
-      error: (err) => console.error('Failed to load notifications:', err)
-    });
-
-  }
-
 }

@@ -60,33 +60,9 @@ export class SignUpComponent implements OnInit {
     return this.signUpForm.get('role');
   }
 
+  /** Inscription sur la page Keycloak : le compte TimeForge est créé à la première visite (/users/me). */
   onSubmit(): void {
-    if (this.signUpForm.valid) {
-      const user = this.signUpForm.value;
-      this.authService.register(user).pipe(
-        catchError((error) => {
-          // Check the entire error object for more details
-          this.router.navigate(['/login']).then(r => console.log('Navigated to login page'));
-          // If it's an error response, log more details about it
-          if (error instanceof HttpErrorResponse) {
-            this.errorMessage = `HTTP Error: ${error.status} - ${error.statusText}`;
-          } else {
-            this.errorMessage = 'There was an error registering the user';
-          }
-
-          return of(null);  // Return a fallback value to complete the observable
-        })
-      ).subscribe({
-        next: (response) => {
-          if (response) {
-            console.log('User registered successfully', response);
-            this.router.navigate(['/login']).then(r => console.log('Navigated to login page'));
-          }
-        }
-      });
-    } else {
-      this.errorMessage = 'Please fill in all required fields correctly.';
-    }
+    this.authService.register();
   }
 
 }

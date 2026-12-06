@@ -1,38 +1,33 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import {BehaviorSubject, Observable, of, tap} from 'rxjs';
-import {environment} from "./environments/environment";
-import {Router} from "@angular/router";
-import {UserStateService} from './user/user-state-service.service';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { environment } from './environments/environment';
+import { Router } from '@angular/router';
+import { UserStateService } from './user/user-state-service.service';
+import { keycloak } from './platform/keycloak';
 
-interface LoginResponse {
-  userId: string;
-  id: string;
-  token: string;
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    role: string;
-  };
-}
+/**
+ * Authentification de la plateforme : Keycloak (voir platform/keycloak.ts).
+ * L'API publique de ce service est conservée pour ne pas toucher aux écrans existants ; la connexion par
+ * mot de passe envoyée au service Users (ancien login HS256) n'est plus utilisée par ce front.
+ */
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = `${environment.apiUrl}/timeforge/auth`;  // Base URL for your API (adjust accordingly)
+  private apiUrl = `${environment.apiUrl}/auth`;
   private currentUserSubject = new BehaviorSubject<any>(null);
 
   private readonly USER_KEY = 'user';
+
   constructor(private http: HttpClient,
               private router: Router,
-              private userStateService: UserStateService
-    ) {}
+              private userStateService: UserStateService) {}
+
   setCurrentUser(user: any): void {
     localStorage.setItem(this.USER_KEY, JSON.stringify(user));
   }
 
-  // Get the full user object
   getCurrentUser(): any {
     const userStr = localStorage.getItem(this.USER_KEY);
     if (!userStr) {
@@ -40,74 +35,63 @@ export class AuthService {
     }
     return JSON.parse(userStr);
   }
+
   getCurrentUserId(): string {
-    const userId = this.getCurrentUser().id; //
+    const userId = this.getCurrentUser().id;
     if (!userId) {
-      throw new Error('User ID not found in local storage - please login');
+      throw new Error('User ID not found - please login');
     }
     return userId;
   }
+
   isAuthenticated(): Observable<boolean> {
-    const token = localStorage.getItem('jwtToken');
-    return of(!!token);
+    return of(!!keycloak.authenticated);
   }
-  register(user: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, user, {
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    });
+
+  /** Connexion sur la page Keycloak, puis retour sur l'application. */
+  login(redirectPath = '/menu'): Promise<void> {
+    return keycloak.login({ redirectUri: location.origin + redirectPath });
   }
-  storeToken(token: string): void {
-    localStorage.setItem('jwtToken', token);
+
+  /** Inscription sur la page Keycloak (si le realm l'autorise). */
+  register(): Promise<void> {
+    return keycloak.register({ redirectUri: location.origin + '/menu' });
   }
-  login(credentials: { email: string, password: string }): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials).pipe(
-      tap(response => {
-        this.storeUser(response.user);
-        this.currentUserSubject.next(response.user);
-        this.router.navigate(['/dashboard']);
-      })
-    );
-  }
+
   getToken(): string | null {
-    return localStorage.getItem('jwtToken');
+    return keycloak.token ?? null;
   }
+
+  /** Déconnexion de toute la plateforme (session Keycloak), messagerie comprise. */
   logout(): void {
+    localStorage.removeItem(this.USER_KEY);
     localStorage.removeItem('jwtToken');
-    this.router.navigate(['/login']);
     this.userStateService.updateUser(null);
+    keycloak.logout({ redirectUri: location.origin + '/home' });
   }
+
   getHeaders(): HttpHeaders {
-    const token = this.getToken();
-    return new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return new HttpHeaders().set('Authorization', `Bearer ${this.getToken()}`);
   }
+
   loadUserFromStorage(): void {
-    const userData = localStorage.getItem('user');
+    const userData = localStorage.getItem(this.USER_KEY);
     if (userData) {
       this.currentUserSubject.next(JSON.parse(userData));
     }
   }
-  private storeUser(user: any): void {
-    localStorage.setItem('user', JSON.stringify(user));
-  }
+
+  // Mot de passe : géré par Keycloak ; ces appels restent pour les comptes de l'ancien login.
   resetPasswordbyId(userId: string): Observable<string> {
-    return this.http.post(
-      `${this.apiUrl}/${userId}/reset-password`,
-      {},
-      { responseType: 'text' }
-    );
+    return this.http.post(`${this.apiUrl}/${userId}/reset-password`, {}, { responseType: 'text' });
   }
+
   requestPasswordReset(email: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/forgot-password`, { email });
   }
+
   resetPassword(token: string, newPassword: string): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-
-    return this.http.post(
-      `http://localhost:8100/timeforge/auth/reset-password`,
-      { token, password: newPassword },
-      { headers, withCredentials: true }
-    );
+    return this.http.post(`${this.apiUrl}/reset-password`, { token, password: newPassword }, { headers });
   }
 }

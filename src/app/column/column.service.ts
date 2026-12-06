@@ -7,7 +7,7 @@ import { Column } from '../models/column.model'; // Assure-toi que ce modèle ex
   providedIn: 'root'
 })
 export class ColumnService {
-  private apiUrl = 'http://localhost:8400/timeforge/columns';
+  private apiUrl = '/gateway/columns';
 
   constructor(private http: HttpClient) {}
 

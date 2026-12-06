@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class EmailService {
-  private apiUrl = 'http://localhost:8100/timeforge/api/email/send';  // URL to the email microservice
+  private apiUrl = '/gateway/api/email/send';  // URL to the email microservice
 
   constructor(private http: HttpClient) {}
 

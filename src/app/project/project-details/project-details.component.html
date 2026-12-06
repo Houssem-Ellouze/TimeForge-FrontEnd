@@ -3,6 +3,11 @@
   ➕ Add Task
 </button>
 
+<!-- Canal de discussion du projet (messagerie de la plateforme) -->
+<a *ngIf="channelUrl" class="btn-add ms-2" [href]="channelUrl">
+  💬 Discussion du projet
+</a>
+
 <div class="task-container">
   <h2 class="task-title">🗂️ Tasks for Project</h2>
 

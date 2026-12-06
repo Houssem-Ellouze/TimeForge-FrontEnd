@@ -38,25 +38,14 @@ export class LoginComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
     });
-
+    // La page de connexion de la plateforme est celle de Keycloak : on y va directement.
+    this.login();
   }
 
-
+  /** Connexion unique : le mot de passe est saisi chez Keycloak, jamais dans ce front. */
   login(): void {
-    if (this.username && this.password) {
-      this.authService.login({ email: this.username, password: this.password }).subscribe(
-        (response) => {
-          this.authService.setCurrentUser(response.user);
-          this.authService.storeToken(response.token);
-          this.router.navigate(['/menu'], { replaceUrl: true });
-        },
-        (error) => {
-          this.errorMessage = 'Invalid username or password';
-        }
-      );
-    } else {
-      this.errorMessage = 'Please enter both username and password';
-    }
+    this.loading = true;
+    this.authService.login('/menu');
   }
 
 

@@ -7,7 +7,7 @@ import { Workspace } from './workspace.model';
   providedIn: 'root'
 })
 export class WorkspaceService {
-  private baseUrl = 'http://localhost:8500/timeforge/workspaces';
+  private baseUrl = '/gateway/workspaces';
 
   constructor(private http: HttpClient) {}
 

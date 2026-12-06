@@ -9,7 +9,7 @@ import { Project } from '../models/project.model';
   providedIn: 'root'
 })
 export class TaskService {
- private apiUrl = 'http://localhost:8400/timeforge/tasks';
+ private apiUrl = '/gateway/tasks';
  
    constructor(private http: HttpClient) {}
    private httpOptions = {

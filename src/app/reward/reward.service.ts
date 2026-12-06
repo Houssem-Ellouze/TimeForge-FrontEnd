@@ -7,7 +7,7 @@ import { Reward } from './reward.model';
   providedIn: 'root'
 })
 export class RewardService {
-  private apiUrl = 'http://localhost:8200/timeforge/goals';
+  private apiUrl = '/gateway/goals';
 
   private httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })

@@ -9,7 +9,7 @@ import { EstimationResult } from '../models/estimationResult.model';
   providedIn: 'root',
 })
 export class ProjectService {
-  private apiUrl = 'http://localhost:8400/timeforge/projects';
+  private apiUrl = '/gateway/projects';
  
    constructor(private http: HttpClient) {}
  

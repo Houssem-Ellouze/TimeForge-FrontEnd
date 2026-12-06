@@ -27,8 +27,8 @@ export interface BlockchainRecord {
   providedIn: 'root'
 })
 export class PartnershipService {
-  private baseUrl = 'http://localhost:8100/timeforge/api/partnerships';
-  private blockchainUrl = 'http://localhost:8100/timeforge/api/blockchain';
+  private baseUrl = '/gateway/api/partnerships';
+  private blockchainUrl = '/gateway/api/blockchain';
 
   constructor(private http: HttpClient) { }
 
@@ -72,7 +72,7 @@ export class PartnershipService {
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get<boolean>(`http://localhost:8100/timeforge/api/partnerships/${id}/verify`, { headers })
+    return this.http.get<boolean>(`/gateway/api/partnerships/${id}/verify`, { headers })
     .pipe(
       catchError(err => {
         console.error('Verification failed:', err);
@@ -123,7 +123,7 @@ export class PartnershipService {
     );
   }
   getDashboardStats(): Observable<any> {
-    return this.http.get<any>('http://localhost:8100/timeforge/api/partnerships/stats');
+    return this.http.get<any>('/gateway/api/partnerships/stats');
   }
 
 }

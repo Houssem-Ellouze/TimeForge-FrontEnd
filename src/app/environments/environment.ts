@@ -1,5 +1,5 @@
 // src/environments/environment.ts
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8100', // Replace with your Spring Boot API URL
+  apiUrl: '/gateway', // API de la plateforme : même origine, nginx relaie vers la passerelle
 };

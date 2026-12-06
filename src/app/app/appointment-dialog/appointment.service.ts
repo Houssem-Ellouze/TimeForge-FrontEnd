@@ -9,7 +9,7 @@ import {Appointment} from './appointment-dialog.model';
   providedIn: 'root'
 })
 export class AppointmentService {
-  private baseUrl = 'http://localhost:8500/timeforge/appointments';  // L'URL de ton backend
+  private baseUrl = '/gateway/appointments';  // L'URL de ton backend
 
   constructor(private http: HttpClient) {}
 

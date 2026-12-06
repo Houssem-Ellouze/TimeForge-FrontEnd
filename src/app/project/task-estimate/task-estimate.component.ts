@@ -36,7 +36,7 @@ export class TaskEstimateComponent {
     this.loading = true;
 
     const payload = { project_description: description }; // ✅ nom du champ attendu par Flask
-    this.http.post<any>('http://localhost:5000/predict', payload).subscribe({
+    this.http.post<any>('/ml/project/predict', payload).subscribe({
       next: (response) => {
         this.suggestedTasks = response.suggested_tasks || response.suggestedTasks || [];
         this.loading = false;

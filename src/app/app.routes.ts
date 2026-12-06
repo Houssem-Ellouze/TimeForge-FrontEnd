@@ -16,7 +16,7 @@ import { LoginComponent } from './auth/login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { AuthGuard } from './AuthGuard';
-import { CollaborationComponent } from './collaboration/collaboration.component';
+import { MessagesRedirectComponent } from './platform/messaging';
 import { ProjectFormComponent } from './project/project-form/project-form.component';
 import { TaskFormComponent } from './task/task-form/task-form.component';
 import { ListGoalsComponent } from './goal/list-goals.component';
@@ -72,7 +72,6 @@ import {WorkflowDashComponent} from './workflow-dash/workflow-dash.component';
 import {WorkspaceDashComponent} from './workspace-dash/workspace-dash.component';
 import { TaskEstimateComponent } from './project/task-estimate/task-estimate.component';
 import {RewardDashComponent} from './reward-dash/reward-dash.component';
-import {ChatComponent} from './chat/chat.component';
 
 
 export const routes: Routes = [
@@ -118,7 +117,7 @@ export const routes: Routes = [
         { path: 'workflows', component: WorkflowComponent },
         { path: 'workflows/add', component: WorkflowFormComponent },
         { path: 'workflows/edit/:id', component: WorkflowFormComponent },
-        { path: 'collaborations', component: CollaborationComponent },
+        { path: 'collaborations', component: MessagesRedirectComponent }, // ancien chat -> messagerie
         { path: 'goals', component: ListGoalsComponent },
         { path: 'goals/add', component: GoalFormComponent },
         { path: 'goals/edit/:id', component: GoalFormComponent },
@@ -171,7 +170,7 @@ export const routes: Routes = [
         { path: 'WorkflowDash', component: WorkflowDashComponent},
         { path: 'WorkspaceDash', component: WorkspaceDashComponent },
         { path: 'RewardDash', component: RewardDashComponent },
-        { path: 'chat/:id', component: ChatComponent }
+        { path: 'chat/:id', component: MessagesRedirectComponent }
 
 
 //ChatComponent

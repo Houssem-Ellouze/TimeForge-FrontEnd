@@ -40,7 +40,7 @@ export class RewardPredictComponent {
 
     const body = { start_date, end_date };
 
-    this.http.post<any>('http://localhost:8201/predict', body).subscribe({
+    this.http.post<any>('/ml/reward/predict', body).subscribe({
       next: (response) => {
         this.prediction = response.reward;
         this.showAnimation = false;

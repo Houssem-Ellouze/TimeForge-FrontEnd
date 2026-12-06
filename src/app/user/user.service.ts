@@ -29,12 +29,12 @@ export enum Role {
   providedIn: 'root'
 })
 export class UserService {
-  private apiUrl = 'http://localhost:8100/timeforge/users';
+  private apiUrl = '/gateway/users';
 
   constructor(private http: HttpClient) { }
 
   getUserById(id: string): Observable<User> {
-    return this.http.get<User>(`http://localhost:8100/timeforge/users/${id}`);
+    return this.http.get<User>(`/gateway/users/${id}`);
   }
 
   searchUsers(query: string): Observable<User[]> {
@@ -47,7 +47,7 @@ export class UserService {
 
   getNamessByIds(participantIds: string[]) {
     const ids = participantIds.join(',');
-    return this.http.get<User[]>(`http://localhost:8100/timeforge/api/partnerships/names?ids=${ids}`);
+    return this.http.get<User[]>(`/gateway/api/partnerships/names?ids=${ids}`);
   }
   getNamesByIds(ids: string[]): Observable<{[id: string]: string}> {
     return this.http.post<{[id: string]: string}>(
